@@ -1,0 +1,20 @@
+name: Upstream Sync
+on:
+  schedule:
+    - cron: '0 4 * * *' # 每天自动检查并同步一次
+  workflow_dispatch:     # 允许随时手动点按钮测试
+
+permissions:
+  contents: write
+
+jobs:
+  sync_latest_from_upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync upstream changes
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: wcl20071005/nuojiji-relay
+          upstream_sync_branch: main
+          target_sync_branch: main
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
